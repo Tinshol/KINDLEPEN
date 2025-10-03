@@ -1,0 +1,35 @@
+{
+  "changes": [
+    [
+      "prompt_engine",
+      "/mnt/data/ultrapenbot_src2/kdp bot(ultrapenbot)/prompt_engine.py"
+    ],
+    [
+      "non_fiction_generator",
+      "/mnt/data/ultrapenbot_src2/kdp bot(ultrapenbot)/test_non_fiction_generator.py"
+    ],
+    [
+      "docx_generator",
+      "/mnt/data/ultrapenbot_src2/kdp bot(ultrapenbot)/docx_generator.py"
+    ],
+    [
+      "ai_service",
+      "/mnt/data/ultrapenbot_src2/kdp bot(ultrapenbot)/ai_service.py"
+    ]
+  ],
+  "candidates": {
+    "prompt_engine": [
+      "/mnt/data/ultrapenbot_src2/kdp bot(ultrapenbot)/prompt_engine.py"
+    ],
+    "non_fiction_generator": [
+      "/mnt/data/ultrapenbot_src2/kdp bot(ultrapenbot)/test_non_fiction_generator.py",
+      "/mnt/data/ultrapenbot_src2/kdp bot(ultrapenbot)/generators/non_fiction_generator.py"
+    ],
+    "docx_generator": [
+      "/mnt/data/ultrapenbot_src2/kdp bot(ultrapenbot)/docx_generator.py"
+    ],
+    "ai_service": [
+      "/mnt/data/ultrapenbot_src2/kdp bot(ultrapenbot)/ai_service.py"
+    ]
+  }
+}

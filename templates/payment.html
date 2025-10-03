@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Subscribe (NGN)</title>
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    .card { max-width: 520px; margin: auto; border: 1px solid #ddd; border-radius: 12px; padding: 20px; }
+    label { display:block; margin: 10px 0 6px; }
+    input { width: 100%; padding: 10px; border:1px solid #ccc; border-radius:8px; }
+    button { padding: 10px 16px; border-radius: 8px; border: 0; background:#111; color:#fff; cursor:pointer; margin-top: 16px; width: 100%; }
+    .plans { display:flex; gap:12px; margin: 8px 0 16px; flex-wrap: wrap; }
+    .plan { border:1px solid #ccc; border-radius:10px; padding:10px 12px; cursor:pointer; display:flex; align-items:center; gap:6px; }
+    .muted { color:#666; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Subscribe (NGN)</h2>
+
+    <label>Telegram User ID</label>
+    <input id="user_id" type="text" placeholder="123456789" required/>
+
+    <label>Email (for receipt)</label>
+    <input id="email" type="email" placeholder="you@example.com" required/>
+
+    <label>Name (optional)</label>
+    <input id="name" type="text" placeholder="Your name"/>
+
+    <label>Choose Plan</label>
+    <div class="plans">
+      <label class="plan">
+        <input type="radio" name="plan" value="basic" checked>
+        Basic — ₦15,000
+      </label>
+      <label class="plan">
+        <input type="radio" name="plan" value="pro">
+        Pro — ₦30,000
+      </label>
+    </div>
+
+    <div class="muted">Payment methods: Card, Bank Transfer, USSD, Account, NQR.</div>
+    <button id="pay">Pay with Flutterwave</button>
+    <p id="msg" class="muted"></p>
+  </div>
+
+  <script>
+    window.FLW_PUBLIC_KEY = "{{ FLW_PUBLIC_KEY }}";
+    window.BASE_URL = "{{ BASE_URL }}";
+    try { window.PLANS = JSON.parse('{{ PLANS_JSON | safe }}'); } catch(e){ window.PLANS = {}; }
+
+    const qs = new URLSearchParams(window.location.search);
+    const uid = qs.get('user_id');
+    if (uid) document.getElementById('user_id').value = uid;
+
+    document.getElementById('pay').addEventListener('click', () => {
+      const user_id = document.getElementById('user_id').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const name    = document.getElementById('name').value.trim();
+      const plan    = document.querySelector('input[name="plan"]:checked')?.value;
+
+      if (!user_id || !email || !plan) {
+        document.getElementById('msg').textContent = "Please fill user id, email and select a plan.";
+        return;
+      }
+      const priceMap = (window.PLANS[plan] || {}).prices || {};
+      const amount = priceMap["NGN"];
+      if (!amount) {
+        document.getElementById('msg').textContent = "Plan pricing not available.";
+        return;
+      }
+
+      const txRef = `SUB-${user_id}-${plan}-${Date.now()}`;
+
+      FlutterwaveCheckout({
+        public_key: window.FLW_PUBLIC_KEY,
+        tx_ref: txRef,
+        amount: amount,
+        currency: "NGN",
+        payment_options: "card,banktransfer,ussd,account,nqr",
+        customer: { email, name },
+        meta: { user_id, plan, tokens: (window.PLANS[plan] || {}).tokens, currency: "NGN" },
+        redirect_url: `${window.BASE_URL}/payment/verify`
+      });
+    });
+  </script>
+</body>
+</html>

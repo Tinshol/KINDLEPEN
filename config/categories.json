@@ -1,0 +1,108 @@
+{
+  "categories": {
+    "fiction": {
+      "description": "Imaginative storytelling with characters, plot, and setting",
+      "subcategories": {
+        "fantasy": {
+          "description": "Magical worlds, mythical creatures, and epic quests",
+          "keywords": ["fantasy", "magic", "dragon", "wizard", "kingdom", "quest", "epic", "mythical"]
+        },
+        "romance": {
+          "description": "Love stories and relationship development",
+          "keywords": ["romance", "love", "relationship", "heart", "passion", "dating", "marriage"]
+        },
+        "mystery": {
+          "description": "Suspenseful stories with puzzles and investigations",
+          "keywords": ["mystery", "crime", "detective", "suspense", "thriller", "investigation", "clue"]
+        },
+        "science_fiction": {
+          "description": "Futuristic technology and scientific concepts",
+          "keywords": ["science fiction", "sci-fi", "future", "technology", "space", "alien", "time travel"]
+        },
+        "horror": {
+          "description": "恐怖 stories designed to frighten and suspense",
+          "keywords": ["horror", "scary", "恐怖", "supernatural", "ghost", "monster", "thriller"]
+        }
+      }
+    },
+    "non_fiction": {
+      "description": "Factual information and practical guidance",
+      "subcategories": {
+        "self_help": {
+          "description": "Personal development and improvement guides",
+          "keywords": ["self-help", "motivation", "improvement", "success", "happiness", "personal growth", "development"]
+        },
+        "educational": {
+          "description": "Learning materials and academic content",
+          "keywords": ["education", "learn", "teaching", "study", "academic", "textbook", "reference", "learning"]
+        },
+        "cookbook": {
+          "description": "Recipes and cooking instructions",
+          "keywords": ["cookbook", "recipe", "cooking", "food", "cuisine", "cook", "meal", "dish"]
+        },
+        "business": {
+          "description": "Professional and organizational guidance",
+          "keywords": ["business", "management", "leadership", "strategy", "entrepreneur", "corporate", "professional"]
+        },
+        "health_fitness": {
+          "description": "Wellness and physical health guidance",
+          "keywords": ["health", "fitness", "wellness", "diet", "exercise", "nutrition", "medical", "fitness"]
+        }
+      }
+    },
+    "children": {
+      "description": "Content designed for young readers",
+      "subcategories": {
+        "picture_books": {
+          "description": "Illustrated stories for young children",
+          "keywords": ["picture book", "children's book", "illustrated", "bedtime", "story", "kids", "child"]
+        },
+        "educational_children": {
+          "description": "Learning materials for children",
+          "keywords": ["educational", "learning", "abc", "numbers", "colors", "children's education", "kids learning"]
+        },
+        "young_adult": {
+          "description": "Content for teenage readers",
+          "keywords": ["young adult", "ya", "teen", "teenager", "adolescent", "coming of age", "young reader"]
+        }
+      }
+    }
+  },
+  "writing_guidelines": {
+    "fiction": {
+      "structure": ["Introduction", "Rising Action", "Climax", "Falling Action", "Resolution"],
+      "tone": "engaging, descriptive, emotional",
+      "focus": "Character development, plot progression, world-building"
+    },
+    "non_fiction": {
+      "structure": ["Introduction", "Main Content", "Examples", "Conclusion", "Action Steps"],
+      "tone": "informative, professional, practical",
+      "focus": "Clear information, actionable advice, real-world examples"
+    },
+    "children": {
+      "structure": ["Introduction", "Learning/Adventure", "Climax", "Resolution", "Moral"],
+      "tone": "educational, fun, engaging",
+      "focus": "Simple language, educational value, positive messages"
+    }
+  },
+  "quality_standards": {
+    "content_requirements": [
+      "Original and plagiarism-free content",
+      "Appropriate for target audience",
+      "Well-structured and organized",
+      "Grammatically correct and proofread",
+      "Consistent tone and style throughout",
+      "Value-adding and informative",
+      "Engaging and holds reader interest"
+    ],
+    "formatting_requirements": [
+      "Clear headings and subheadings",
+      "Proper paragraph structure",
+      "Appropriate use of bullet points and lists",
+      "Consistent formatting throughout",
+      "Readable font sizes and styles",
+      "Adequate spacing and margins",
+      "Professional presentation"
+    ]
+  }
+}
